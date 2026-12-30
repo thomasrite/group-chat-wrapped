@@ -3,9 +3,9 @@
 Two things for your WhatsApp group: a short, very sweary film and a stats page to argue about. Five awards with an agonising pause before each name, one optional favourite message and a soundtrack. Up to 45 seconds. The samples below are fictional.
 
 <p>
-<img src="https://raw.githubusercontent.com/thomasrite/group-chat-wrapped/preview/demo/wrapped.gif" width="288" alt="Animated sample of the film, with a pause before each winner">
+<img src="https://raw.githubusercontent.com/thomasrite/group-chat-wrapped/preview/demo/wrapped.gif" width="288" align="top" alt="Animated sample of the film, with a pause before each winner">
 &nbsp;
-<img src="examples/stats.png" width="288" alt="A sample stats page: messages per person, swears, laughing emojis and four highlights">
+<img src="examples/stats.png" width="288" align="top" alt="A sample stats page: messages per person, swears, laughing emojis and four highlights">
 </p>
 
 **[Download the sample film with sound](https://github.com/thomasrite/group-chat-wrapped/raw/preview/demo/wrapped.mp4)** · **[Download the project ZIP](https://github.com/thomasrite/group-chat-wrapped/archive/refs/heads/main.zip)** · **[Copy the prompt](PROMPT.md)**
