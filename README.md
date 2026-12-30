@@ -9,6 +9,8 @@ Two things for your WhatsApp group: a short, very sweary film and a stats page t
 
 **[Download the sample film with sound](https://github.com/thomasrite/group-chat-wrapped/raw/preview/demo/wrapped.mp4)** · **[Download the project ZIP](https://github.com/thomasrite/group-chat-wrapped/archive/refs/heads/main.zip)** · **[Copy the prompt](PROMPT.md)**
 
+> **Before you use it:** this is a joke, for adults. The awards are rude and the counts can be wrong, so don't use them as evidence of anything. Get everyone's OK before you use or share a chat. We never receive your chat or your results. If you use an AI, its own privacy rules apply. You're responsible for what you make and share.
+
 **Your chat stays out of GitHub.** Never put messages, real names, screenshots or results in the repository, issues or pull requests. Use a fictional example if reporting a bug. The renderer has no network calls or analytics. If you attach your export to a cloud AI, that provider gets the whole file, even messages outside 2026. Get everyone’s agreement first. Use the local route for sensitive chats.
 
 ## Make yours with an assistant
