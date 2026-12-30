@@ -2,16 +2,20 @@
 
 Two things for your WhatsApp group: a short, very sweary film and a stats page to argue about. Five awards with an agonising pause before each name, one optional favourite message and a soundtrack. Up to 45 seconds. The samples below are fictional.
 
-![A sample cover, message total and award](examples/preview.png)
+<p>
+<img src="https://raw.githubusercontent.com/thomasrite/group-chat-wrapped/preview/demo/wrapped.gif" width="288" alt="Animated sample of the film, with a pause before each winner">
+&nbsp;
+<img src="examples/stats.png" width="288" alt="A sample stats page: messages per person, swears, laughing emojis and four highlights">
+</p>
+
+**[Watch it with sound](https://github.com/thomasrite/group-chat-wrapped/blob/preview/demo/wrapped.mp4)** · **[Download the project ZIP](https://github.com/thomasrite/group-chat-wrapped/archive/refs/heads/main.zip)** · **[Copy the prompt](PROMPT.md)**
 
 **Your chat stays out of GitHub.** Never put messages, real names, screenshots or results in the repository, issues or pull requests. Use a fictional example if reporting a bug. The renderer has no network calls or analytics. If you attach your export to a cloud AI, that provider gets the whole file, even messages outside 2026. Get everyone’s agreement first. Use the local route for sensitive chats.
-
-<img src="examples/stats.png" width="360" alt="A sample stats page: messages per person, swears, laughing emojis and four highlights">
 
 ## Make yours with an assistant
 
 1. Export one group from WhatsApp **without media**. Save its TXT or ZIP outside this repository.
-2. Give a code-capable assistant the separate chat export and this project ZIP (Code → Download ZIP), or a link if it can actually retrieve the files. Paste [the prompt](PROMPT.md).
+2. Give a code-capable assistant the separate chat export and [this project ZIP](https://github.com/thomasrite/group-chat-wrapped/archive/refs/heads/main.zip). Some assistants can fetch the project from a link, but attaching it is safer. Paste in all of [the prompt](PROMPT.md).
 3. You get back a film and a stats page. The assistant picks the awards, highlights and jokes that suit your group. It can't change the numbers. Ask for **Exact** if you want the stock version. Review both before sending them to your mates.
 
 In WhatsApp, send the stats page in HD or as a document so the small text stays sharp.
