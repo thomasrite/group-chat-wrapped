@@ -8,7 +8,7 @@ Two things for your WhatsApp group: a short, very sweary film and a stats page t
 <img src="examples/stats.png" width="288" alt="A sample stats page: messages per person, swears, laughing emojis and four highlights">
 </p>
 
-**[Watch it with sound](https://github.com/thomasrite/group-chat-wrapped/blob/preview/demo/wrapped.mp4)** · **[Download the project ZIP](https://github.com/thomasrite/group-chat-wrapped/archive/refs/heads/main.zip)** · **[Copy the prompt](PROMPT.md)**
+**[Download the sample film with sound](https://github.com/thomasrite/group-chat-wrapped/raw/preview/demo/wrapped.mp4)** · **[Download the project ZIP](https://github.com/thomasrite/group-chat-wrapped/archive/refs/heads/main.zip)** · **[Copy the prompt](PROMPT.md)**
 
 **Your chat stays out of GitHub.** Never put messages, real names, screenshots or results in the repository, issues or pull requests. Use a fictional example if reporting a bug. The renderer has no network calls or analytics. If you attach your export to a cloud AI, that provider gets the whole file, even messages outside 2026. Get everyone’s agreement first. Use the local route for sensitive chats.
 
