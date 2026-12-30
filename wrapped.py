@@ -1,7 +1,7 @@
 """Run with --demo, or --chat /path/to/export.txt --order uk. Makes a film and a matching stats page."""
 import argparse, json, sys, tempfile, zipfile
 from pathlib import Path
-from score import analyse, read, customise
+from score import analyse, read, customise, first_names
 from stats import census, compose, strings, wanted
 
 def check_print(data):
@@ -24,6 +24,7 @@ def main():
     p.add_argument('--inspect',action='store_true',help='Print numbered totals only')
     p.add_argument('--context',action='store_true',help='Print private text excerpts for reviewing humour. May include sensitive details.')
     p.add_argument('--facts',action='store_true',help='Print every counted statistic and the group’s favourite words, for choosing the stats page. Private.')
+    p.add_argument('--anonymous',action='store_true',help='Show people as Mate 1, Mate 2 and so on instead of first names')
     p.add_argument('--private-review',action='store_true',help='Print name key and sensitive quotes locally. Never publish this output.')
     p.add_argument('--out',type=Path,default=Path('wrapped.mp4'))
     p.add_argument('--board',type=Path,help='Save a PNG storyboard')
@@ -46,11 +47,17 @@ def main():
                 for a in data['awards']:
                     a['private_examples']=contexts.get((a['key'],a['id']),[])
             if args.private_review:data.update({'private_names':names,'private_quotes':shortlist})
+            if args.facts or args.context:data['names']=first_names(names)
             print(json.dumps(data,ensure_ascii=True,indent=2))
             return
         print('Observed',*data['range'],'|',data['total'],'messages from',data['people'],'senders')
         if args.edit and args.edit.stat().st_size>32000:raise ValueError('Edits must be under 32 KB')
         edit=json.loads(args.edit.read_text(encoding='utf-8-sig')) if args.edit else {}
+        if isinstance(edit,dict) and isinstance(edit.get('names',{}),dict):
+            called={} if args.anonymous else first_names(names)
+            edit={**edit,'names':{**called,**edit.get('names',{})}}
+            unknown=[n for i,n in edit['names'].items() if n==f'Mate {i}']
+            if unknown and not args.anonymous:print('No name in the export for',', '.join(unknown)+'. Add names in the edit file if you know who they are.')
         data=customise(data,edit,shortlist)
         if not args.no_stats:data['stats']=compose(census(text,args.order,wanted(edit)),edit)
     if args.no_stats and args.stats:p.error('Choose --stats or --no-stats')

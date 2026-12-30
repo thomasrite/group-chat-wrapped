@@ -1,6 +1,6 @@
 import unittest, tempfile, zipfile, sys, json
 from pathlib import Path
-from score import analyse,read,customise
+from score import analyse,read,customise,first_names
 from wrapped import check_print
 from film import script,frame,AWARDS,reveal,length,cues,soundtrack
 from stats import census,compose,wanted,FACTS
@@ -127,4 +127,10 @@ fuck"""
         self.assertEqual(sum(p['n'] for p in d['stats']['board']),d['total'])
         self.assertEqual((d['stats']['total'],len(d['stats']['board'])),(d['total'],d['people']))
         check_print(d)
+    def test_first_names(self):
+        full=['Tom Pritchard','tom reed','Maya \U0001f338','~ Big Dave From Leeds FC','+44 7700 900123','Mum','JJ','SARAH Jones','Dr Shah','Zoë O’Neill','محمد','Ben','Ben']
+        got=first_names({n+' '*k:k+1 for k,n in enumerate(full)})
+        self.assertEqual(list(got.values()),['Tom P','Tom R','Maya','Big Dave','Mate 5','Mum','JJ','Sarah','Dr Shah','Zoë','Mate 11','Ben','Ben 2'])
+        check_print(customise(self.data,{'names':got},self.quotes))
+        self.assertTrue(all(len(n)<=18 for n in first_names({'x'*60+' '+'y'*50:1,'x'*60+' z':2,'x'*60:3}).values()))
 if __name__=='__main__':unittest.main()

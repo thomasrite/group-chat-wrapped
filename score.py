@@ -128,6 +128,31 @@ def analyse(text,order,contexts=None):
     return {'sample':False,'people':len(ids),'total':total,'range':[x.date().isoformat() for x in (first,last)],
             'awards':[{'key':k,'id':min(c,key=lambda i:(-c[i],i)),'n':max(c.values())} for k,c in scores.items() if c]},best,ids
 
+# Words that need the next one to make sense: "Big Dave", "Uncle Phil", "Dr Shah".
+LEAD=set('big little lil wee old young fat tall mad mr mrs ms miss dr prof sir uncle aunty auntie aunt nan nana gran grandad grandma granny cousin the'.split())
+NAME=re.compile(r"[A-Za-zÀ-ÖØ-öø-ž]+(?:['’.-][A-Za-zÀ-ÖØ-öø-ž]+)*")
+
+def first_names(ids):
+    """What the group would call each person, from their name in the export. {number: name}
+
+    Two people who share a first name get an initial. A bare phone number has no name in it, so stays as Mate 3.
+    """
+    tidy=lambda w:w.capitalize() if w.islower() or (w.isupper() and len(w)>3) else w
+    first={};rest={}
+    for full,i in ids.items():
+        words=[tidy(w) for w in NAME.findall(unicodedata.normalize('NFC',full))]
+        take=2 if len(words)>1 and words[0].lower() in LEAD else 1
+        first[i]=' '.join(words[:take])[:18].strip(); rest[i]=words[take:]
+    shared=collections.Counter(n.casefold() for n in first.values() if n)
+    names={};used=set()
+    for i,n in first.items():
+        if not n: n=f'Mate {i}'
+        elif shared[n.casefold()]>1 and rest[i]: n=f'{n[:16]} {rest[i][-1][0].upper()}'
+        base,k=n,2
+        while n.casefold() in used: n=f'{base[:15]} {k}'; k+=1
+        used.add(n.casefold()); names[str(i)]=n
+    return names
+
 def safe(s,limit):
     if isinstance(s,str) and len(s)>limit: raise ValueError(f'Shorten this to {limit} characters: {s}')
     if not isinstance(s,str) or not s.strip() or PRIVATE.search(s):

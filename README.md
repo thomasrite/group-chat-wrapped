@@ -47,7 +47,7 @@ Inspect outputs numbered scores without sender names or quotes. Private options 
 
 ## Names, punchlines and a real favourite
 
-The default cut uses Mate 1, Mate 2 and so on. Run with `--private-review` to see the **private** ID key and up to five shortlist entries in the form [people laughing, sender ID, line]. The quote number is its position in the list, starting at 1. Run with `--context` only to review examples for a personalised edit. Run with `--facts` to see every statistic found and the words your group uses most. None of these options sends data elsewhere.
+People appear by first name, taken from the export. Two Toms become Tom P and Tom R. Someone who isn't in your contacts may only have a phone number, so shows as Mate 3 or similar until you add their name below. Use `--anonymous` to hide everyone's name. Run with `--private-review` to see the **private** ID key and up to five shortlist entries in the form [people laughing, sender ID, line]. The quote number is its position in the list, starting at 1. Run with `--context` only to review examples for a personalised edit. Run with `--facts` to see the names, every statistic found and the words your group uses most. None of these options sends data elsewhere.
 
 Create a small UTF-8 edit file outside the project. Every field is optional. Only use categories with scores. The example assumes beg and cool qualified.
 
