@@ -1,0 +1,11 @@
+{
+  "sample": true, "people": 6, "total": 18406,
+  "awards": [
+    {"key":"beg", "name":"Tom", "n":63,"line":"They saw the first one, mate."},
+    {"key":"cool", "name":"Ben", "n":19,"line":"Someone wrote 154 words. You put “mad”."},
+    {"key":"aired", "name":"Maya", "n":27,"line":"The other chat was absolutely buzzing."},
+    {"key":"night", "name":"Sam", "n":419,"line":"Who did you think was up, the milkman?"},
+    {"key":"late", "name":"Jess", "n":38,"line":"That’s a lot of time spent just leaving."}
+  ],
+  "quote":{"text":"can whoever’s on the aux stop playing my voice notes","name":"Ben","n":5}
+}

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.txt
+!requirements.txt
+!assets/*-LICENSE.txt
+*.zip
+*.mp4
+*.png
+!examples/preview.png
+*.json
+!examples/sample.json
+.venv/
+.env*
+.DS_Store
