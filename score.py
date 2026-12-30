@@ -25,6 +25,8 @@ PLAN=re.compile(r"\b(who['’]?s (coming|in|free|about|up for)|who is (coming|fr
 LATE=re.compile(r'\b(on my way|otw|just leaving|5 min(ute)?s away)\b',re.I)
 CASH=re.compile(r'\b(pay me back|you owe|owe me|bank details|monzo request|send me (the )?money|transfer me)\b',re.I)
 PRIVATE=re.compile(r'https?[:/]|www\.|@|(?:\d[\s+().-]*){5}|omitted|deleted this message|message was deleted|<attached|file attached',re.I)
+# iPhone exports file group notices under a sender, marked with an invisible character. They are not messages.
+NOTICE=re.compile(r"end-to-end encrypted|\b(?:created|left|joined) (?:this |the |using |via )?.*\b(?:group|link|community)|\b(?:added|removed) |^.{1,80} left\.?$|changed (?:the|this|their|to|your)\b|now an admin|(?:turned|pinned|updated|reset) .*(?:messages?|timer|settings|link|admin)",re.I)
 LIMIT=50*1024**2
 
 def read(path):
@@ -42,23 +44,34 @@ def read(path):
     if len(data)>LIMIT: raise ValueError('Chat is over 50 MiB')
     return data.decode('utf-8-sig')
 
-def messages(text,order):
+def messages(text,order,full=False):
+    """Yield each 2026 message: its first line, or all of its lines when full."""
     if order not in ('uk','us'): raise ValueError('Choose uk for day first or us for month first')
+    held=None
     for line in text.splitlines():
-        m=HEADER.match(line.translate(TRIM).strip())
-        if not m: continue
-        a,b,c,h,minute,s,ap,body=m.groups()
-        name,sep,msg=body.partition(': ')
-        if not sep or not name.strip() or len(name)>120: continue
-        y,mo,d=map(int,(a,b,c) if len(a)==4 else (c,b,a) if order=='uk' else (c,a,b))
-        if y not in (26,2026): continue
-        h=int(h)
-        if ap:
-            if not 1<=h<=12: continue
-            h=h%12+(12 if ap.lower().startswith('p') else 0)
-        try: time=datetime.datetime(2026,mo,d,h,int(minute),int(s or 0))
-        except ValueError: continue
-        yield time,name.strip(),msg.strip()
+        plain=line.translate(TRIM).strip()
+        m=HEADER.match(plain)
+        if not m:
+            if held and full: held[2]+='\n'+plain
+            continue
+        if held: yield tuple(held)
+        held=parse(m,order,line)
+    if held: yield tuple(held)
+
+def parse(m,order,line):
+    a,b,c,h,minute,s,ap,body=m.groups()
+    name,sep,msg=body.partition(': ')
+    if not sep or not name.strip() or len(name)>120: return
+    if ': \u200e' in line and NOTICE.search(msg): return
+    y,mo,d=map(int,(a,b,c) if len(a)==4 else (c,b,a) if order=='uk' else (c,a,b))
+    if y not in (26,2026): return
+    h=int(h)
+    if ap:
+        if not 1<=h<=12: return
+        h=h%12+(12 if ap.lower().startswith('p') else 0)
+    try: time=datetime.datetime(2026,mo,d,h,int(minute),int(s or 0))
+    except ValueError: return
+    return [time,name.strip(),msg.strip()]
 
 def analyse(text,order,contexts=None):
     scores={k:collections.Counter() for k in AWARDS}
@@ -116,12 +129,13 @@ def analyse(text,order,contexts=None):
             'awards':[{'key':k,'id':min(c,key=lambda i:(-c[i],i)),'n':max(c.values())} for k,c in scores.items() if c]},best,ids
 
 def safe(s,limit):
-    if not isinstance(s,str) or not s.strip() or len(s)>limit or PRIVATE.search(s):
+    if isinstance(s,str) and len(s)>limit: raise ValueError(f'Shorten this to {limit} characters: {s}')
+    if not isinstance(s,str) or not s.strip() or PRIVATE.search(s):
         raise ValueError('Check nickname or text length and remove contact info or links.')
     return ' '.join(unicodedata.normalize('NFC',s).split())
 
 def customise(data,edit,shortlist):
-    if not isinstance(edit,dict) or set(edit)-{'names','lines','pick','quote'}: raise ValueError('Unknown edit key')
+    if not isinstance(edit,dict) or set(edit)-{'names','lines','pick','quote','stats'}: raise ValueError('Unknown edit key')
     awards={a['key']:a.copy() for a in data['awards']}
     names=edit.get('names',{}); lines=edit.get('lines',{})
     if not isinstance(names,dict) or not isinstance(lines,dict) or set(lines)-awards.keys(): raise ValueError('Invalid names or lines')

@@ -19,7 +19,22 @@ Only recognised messages in 2026 count. Order follows the export. Skip a categor
 
 ## Let the model edit the jokes
 
-In ROAST mode `--context` prints up to three examples per winner with the last few messages, capped at 240 characters per message. IDs replace sender labels. The text itself is sensitive. The examples are partial and can be misleading. Don't show them in the film. Skip emergencies, health, bereavement, finances and sensitive exchanges. Omit a weak award, never quietly move it to another winner. Avoid generic insults. Target the behaviour. Prefer an understated observation someone would actually say in the pub. No hashtags, extra numbers, unapproved quotes or personal details. Use plain Latin text without emoji. If nothing is suitable, ask before continuing.
+In TAILORED mode `--context` prints up to three examples per winner with the last few messages, capped at 240 characters per message. IDs replace sender labels. The text itself is sensitive. The examples are partial and can be misleading. Don't show them in the film. Skip emergencies, health, bereavement, finances and sensitive exchanges. Omit a weak award, never quietly move it to another winner. Avoid generic insults. Target the behaviour. Prefer an understated observation someone would actually say in the pub. No hashtags, extra numbers, unapproved quotes or personal details. Use plain Latin text without emoji. If nothing is suitable, ask before continuing.
+
+## The stats page
+
+These counts read every line of a message, so they are separate from the awards above. Counts are per use, not per message: “fuck fuck fuck” is three.
+
+| Part | What counts |
+| --- | --- |
+| Who never shuts up | Every recognised message, media included, for each sender. Someone who never posted isn't in the export, so can't appear as the quietest. |
+| The swear jar | The words in SWEARS in stats.py, grouped by root, so “fucking” counts as fuck. Slurs are not listed or counted. Tame second meanings (a bloody mary) do count. |
+| Actual laughs | Every 😂 and 🤣 in a message. “lol” and reaction taps don't count. |
+| Highlights | Up to four, from the facts found or from words the model asks to have counted. |
+
+The facts available, when the chat has them: duo, peak_hour, essay, quick, slow, streak, peak_day, peak_weekday, quiet, daily, morning, last, night, questions, sorry, deleted, links and media. Reply times are medians, ignore gaps over six hours and need 20 replies. A day starts at 5am for morning and last. A tie goes to whoever appeared first in the year.
+
+The model picks what goes on the page and writes the words around it. It cannot change a figure. An unknown fact, or a word nobody said, stops the render.
 
 ## Message of the year
 
