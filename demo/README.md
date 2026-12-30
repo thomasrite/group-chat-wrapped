@@ -4,7 +4,7 @@
 
 A fictional group chat. You get a film and a stats page. The animation below loops without sound.
 
-<img src="wrapped.gif" width="288" alt="Animated sample of all five awards and Message of the Year"> <img src="stats.png" width="288" alt="The matching stats page">
+<img src="wrapped.gif" width="288" align="top" alt="Animated sample of all five awards and Message of the Year"> <img src="stats.png" width="288" align="top" alt="The matching stats page">
 
 ## The full sequence
 
