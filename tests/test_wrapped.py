@@ -2,7 +2,9 @@ import unittest, tempfile, zipfile, sys, json
 from pathlib import Path
 from score import analyse,read,customise
 from wrapped import check_print
-from film import script,frame,AWARDS
+from film import script,frame,AWARDS,reveal,length,cues,soundtrack
+from stats import census,compose,wanted,FACTS
+from page import poster
 
 CHAT="""[31/12/2025, 23:59:00] Before: Did anybody reply?
 [01/01/2026, 00:00:00] Ana: Why?
@@ -69,5 +71,60 @@ class Tests(unittest.TestCase):
         for k in AWARDS:
             d=customise(self.data,{'pick':[k],'names':{str(i):'M'*18 for i in range(1,5)},'lines':{k:'W'*66}},self.quotes)
             check_print(d)
-            self.assertEqual(frame(d,script(d),2,2.41).size,(720,1280))
+            self.assertEqual(frame(d,script(d),2,reveal(k)+1.9).size,(720,1280))
+    def test_suspense(self):
+        """Nothing gives the winner away before the reveal."""
+        for k in AWARDS:
+            films=[customise(self.data,{'pick':[k],'names':{str(i):n for i in range(1,5)},'lines':{k:n}},self.quotes) for n in ('Tom','Maya')]
+            shots=lambda t:[frame(d,script(d),2,t).tobytes() for d in films]
+            self.assertEqual(*shots(reveal(k)-.03))
+            self.assertNotEqual(*shots(reveal(k)+.3))
+            self.assertGreaterEqual(length(k)-reveal(k),4)
+        self.assertGreater(reveal('aired'),reveal('beg'))
+    def test_soundtrack(self):
+        for pick in (['beg'],['beg','aired'],['beg','cool','aired','night','late']):
+            for extra in ({},{'quote':1}):
+                acts=script(customise(self.data,{'pick':pick,**extra},self.quotes))
+                self.assertEqual(len(cues(acts)),len(pick)+len(extra))
+                self.assertTrue(all(b%1==0 for _,b in cues(acts)))
+                self.assertIn('atrim',soundtrack(acts))
+    STATS="""[01/02/2026, 09:00:00] The Lads: \u200eMessages and calls are end-to-end encrypted.
+[01/02/2026, 09:00:00] The Lads: \u200eAna created this group
+[01/02/2026, 10:00:00] Ana: Fuck FUCKING fuuuck
+and shit 😂😂
+[01/02/2026, 10:01:00] Ben: a pint in Scunthorpe with Arsenal and shiitake 🤣
+[01/02/2026, 10:02:00] Ana: Pints? pinting
+\u200e[01/02/2026, 10:03:00] Ben: \u200eimage omitted
+[01/02/2026, 10:04:00] Ana: twat
+[01/01/2027, 10:04:00] Ana: fuck
+fuck"""
+    def test_census(self):
+        c=census(self.STATS,'uk',[['pint','pints']])
+        self.assertEqual(c['board'],[{'id':1,'n':3},{'id':2,'n':2}])
+        self.assertEqual(c['swears'],{'total':5,'words':[['fuck',3],['shit',1],['twat',1]],'most':{'id':1,'n':5},'least':{'id':2,'n':0}})
+        self.assertEqual((c['laughs']['total'],c['laughs']['joy'],c['laughs']['rofl']),(3,2,1))
+        self.assertEqual(c['words'],[{'n':2,'id':1,'by':1}])
+        self.assertEqual(c['facts']['media']['n'],1)
+        self.assertEqual(c['total'],analyse(self.STATS,'uk')[0]['total'])
+    def test_stats_edits(self):
+        edit={'names':{'1':'T'},'stats':{'order':['laughs','swears'],'titles':{'swears':'Potty|mouths'},'picks':[{'words':['pint','pints'],'title':'Pint|watch'},{'fact':'media'}]}}
+        page=compose(census(self.STATS,'uk',wanted(edit)),edit)
+        self.assertEqual([p['value'] for p in page['picks']],['2','1'])
+        self.assertEqual(page['picks'][0]['who'],'T said 1')
+        self.assertFalse(any(n in json.dumps(page) for n in ('Ana','Ben','Lads')))
+        for bad in [{'total':9},{'picks':[{'fact':'nope'}]},{'picks':[{'fact':'media','value':'9'}]},{'picks':[{'fact':'media'}]*2},{'picks':[{'words':['zebra'],'title':'Zoo'}]},{'order':['board','board']},{'notes':{'board':'x'*65}}]:
+            with self.assertRaises(ValueError):compose(census(self.STATS,'uk',wanted({'stats':bad})),{'stats':bad})
+    def test_stats_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for text in (CHAT,self.STATS):
+                raw=census(text,'uk')
+                for picks in (None,[{'fact':k} for k in list(raw['facts'])[:3]],[]):
+                    edit={'names':{str(i):'M'*18 for i in range(1,5)},'stats':{} if picks is None else {'picks':picks}}
+                    data={'sample':False,'stats':compose(raw,edit)}
+                    self.assertEqual(poster(data,Path(tmp)/'x.png').width,1440)
+    def test_sample_adds_up(self):
+        d=json.loads((Path(__file__).parent.parent/'examples/sample.json').read_text(encoding='utf8'))
+        self.assertEqual(sum(p['n'] for p in d['stats']['board']),d['total'])
+        self.assertEqual((d['stats']['total'],len(d['stats']['board'])),(d['total'],d['people']))
+        check_print(d)
 if __name__=='__main__':unittest.main()

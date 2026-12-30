@@ -1,16 +1,20 @@
 # Group Chat Wrapped 2026
 
-A short, very sweary film for your WhatsApp group. Five awards, one optional favourite message and a soundtrack. Up to 36 seconds. The sample below is fictional.
+Two things for your WhatsApp group: a short, very sweary film and a stats page to argue about. Five awards with an agonising pause before each name, one optional favourite message and a soundtrack. Up to 45 seconds. The samples below are fictional.
 
 ![A sample cover, message total and award](examples/preview.png)
 
 **Your chat stays out of GitHub.** Never put messages, real names, screenshots or results in the repository, issues or pull requests. Use a fictional example if reporting a bug. The renderer has no network calls or analytics. If you attach your export to a cloud AI, that provider gets the whole file, even messages outside 2026. Get everyone’s agreement first. Use the local route for sensitive chats.
 
+<img src="examples/stats.png" width="360" alt="A sample stats page: messages per person, swears, laughing emojis and four highlights">
+
 ## Make yours with an assistant
 
 1. Export one group from WhatsApp **without media**. Save its TXT or ZIP outside this repository.
 2. Give a code-capable assistant the separate chat export and this project ZIP (Code → Download ZIP), or a link if it can actually retrieve the files. Paste [the prompt](PROMPT.md).
-3. Use **Exact** for repeatability. Add “Use Roast mode” if you'd like bespoke lines and editorial choices. Review the result before sending it to your mates.
+3. You get back a film and a stats page. The assistant picks the awards, highlights and jokes that suit your group. It can't change the numbers. Ask for **Exact** if you want the stock version. Review both before sending them to your mates.
+
+In WhatsApp, send the stats page in HD or as a document so the small text stays sharp.
 
 The model needs Python, Pillow, video encoding and file delivery. A link alone doesn't grant access to WhatsApp or guarantee video support. This project is independent of WhatsApp and the AI providers.
 
@@ -24,20 +28,21 @@ python wrapped.py --demo --out demo.mp4
 python wrapped.py --chat "../chat.txt" --order uk --out "../my-wrapped.mp4"
 ```
 
-Use `--order us` for month-first dates. Year-first dates are also supported. Replace the example filename with the file path, in quotes. A ZIP should contain one text file or a single _chat.txt. The text limit is 50 MiB. The output is 720 × 1280 H.264, 24 fps, AAC audio. Use a fresh output name for each run. Add `--mute` to omit music. Preview the MP4 before sharing. There is no automatic posting.
+Use `--order us` for month-first dates. Year-first dates are also supported. Replace the example filename with the file path, in quotes. A ZIP should contain one text file or a single _chat.txt. The text limit is 50 MiB. The output is 720 × 1280 H.264, 24 fps, AAC audio. Use a fresh output name for each run. The stats page is saved beside it, as `my-wrapped-stats.png` here. Name it yourself with `--stats`, or skip it with `--no-stats`. Add `--mute` to omit music. Preview both before sharing. There is no automatic posting.
 
 ## Check it before making a film
 
 ```sh
 python wrapped.py --chat "../chat.txt" --order uk --inspect
 python wrapped.py --chat "../chat.txt" --order uk --preview-only --board "../preview.png"
+python wrapped.py --chat "../chat.txt" --order uk --preview-only --stats "../stats.png"
 ```
 
 Inspect outputs numbered scores without sender names or quotes. Private options below print sensitive data to your terminal. Avoid shared screens, synced folders, logs and public notebooks.
 
 ## Names, punchlines and a real favourite
 
-The default cut uses Mate 1, Mate 2 and so on. Run with `--private-review` to see the **private** ID key and up to five shortlist entries in the form [people laughing, sender ID, line]. The quote number is its position in the list, starting at 1. Run with `--context` only to review examples for a personalised edit. None of these options sends data elsewhere.
+The default cut uses Mate 1, Mate 2 and so on. Run with `--private-review` to see the **private** ID key and up to five shortlist entries in the form [people laughing, sender ID, line]. The quote number is its position in the list, starting at 1. Run with `--context` only to review examples for a personalised edit. Run with `--facts` to see every statistic found and the words your group uses most. None of these options sends data elsewhere.
 
 Create a small UTF-8 edit file outside the project. Every field is optional. Only use categories with scores. The example assumes beg and cool qualified.
 
@@ -51,13 +56,34 @@ Create a small UTF-8 edit file outside the project. Every field is optional. Onl
 
 Add `"quote": 1` inside the object only after checking the first candidate and getting permission. Nicknames up to 18 characters, punchlines up to 66. Stick to Latin text and no emoji in graphic elements. Unsupported glyphs stop the render. The editor can't override scores. Keep the same edit file, date order and export together privately to reproduce a personalised cut.
 
+### Tailor the stats page
+
+Add a `stats` object to the same edit file. Everything in it is optional.
+
+```json
+{
+  "stats": {
+    "title": "The|damage",
+    "order": ["swears","board","laughs"],
+    "titles": {"swears":"Wash your|mouths out"},
+    "notes": {"board":"Someone check on Priya."},
+    "picks": [
+      {"words":["pint","pints"], "title":"“Quick|pint”", "note":"Not one of them was quick."},
+      {"fact":"quiet", "note":"Best week of the year."}
+    ]
+  }
+}
+```
+
+A `|` splits a heading into upright and italic. Each half can be 20 characters, notes 64 and highlight notes 48. `picks` takes up to four, each either a `fact` from [the list](AWARDS.md#the-stats-page) or `words` to count, with every spelling you want included. The figures always come from the export.
+
 ```sh
 python wrapped.py --chat "../chat.txt" --order uk --edit "../edit.json" --board "../stills.png" --out "../final.mp4"
 ```
 
 ## What counts
 
-See [the twelve award rules](AWARDS.md). Only recognised local timestamps from 1 January to 31 December 2026 count. Common English Android and iPhone exports, first line per message. Multiline replies, duplicate display names, system notices and truncated exports can skew the results. Check the observed dates. They do not prove completeness. A small chat may have fewer awards. For reliable results use an original chronological export.
+See [the twelve award rules](AWARDS.md). Only recognised local timestamps from 1 January to 31 December 2026 count. Common English Android and iPhone exports. Awards read the first line of each message. The stats page reads all of it. Duplicate display names, unusual system notices and truncated exports can skew the results. Check the observed dates. They do not prove completeness. A small chat may have fewer awards. For reliable results use an original chronological export.
 
 ## Reproduce the design
 

@@ -1,11 +1,163 @@
 {
-  "sample": true, "people": 6, "total": 18406,
-  "awards": [
-    {"key":"beg", "name":"Tom", "n":63,"line":"They saw the first one, mate."},
-    {"key":"cool", "name":"Ben", "n":19,"line":"Someone wrote 154 words. You put “mad”."},
-    {"key":"aired", "name":"Maya", "n":27,"line":"The other chat was absolutely buzzing."},
-    {"key":"night", "name":"Sam", "n":419,"line":"Who did you think was up, the milkman?"},
-    {"key":"late", "name":"Jess", "n":38,"line":"That’s a lot of time spent just leaving."}
+ "sample": true,
+ "people": 6,
+ "total": 18406,
+ "awards": [
+  {
+   "key": "beg",
+   "name": "Tom",
+   "n": 63,
+   "line": "They saw the first one, mate."
+  },
+  {
+   "key": "cool",
+   "name": "Ben",
+   "n": 19,
+   "line": "Someone wrote 154 words. You put “mad”."
+  },
+  {
+   "key": "aired",
+   "name": "Maya",
+   "n": 27,
+   "line": "The other chat was absolutely buzzing."
+  },
+  {
+   "key": "night",
+   "name": "Sam",
+   "n": 419,
+   "line": "Who did you think was up, the milkman?"
+  },
+  {
+   "key": "late",
+   "name": "Jess",
+   "n": 38,
+   "line": "That’s a lot of time spent just leaving."
+  }
+ ],
+ "quote": {
+  "text": "can whoever’s on the aux stop playing my voice notes",
+  "name": "Ben",
+  "n": 5
+ },
+ "stats": {
+  "title": "The|receipts",
+  "range": [
+   "2026-01-01",
+   "2026-12-30"
   ],
-  "quote":{"text":"can whoever’s on the aux stop playing my voice notes","name":"Ben","n":5}
+  "total": 18406,
+  "order": [
+   "board",
+   "swears",
+   "laughs"
+  ],
+  "titles": {
+   "board": "Who never|shuts up",
+   "swears": "The swear|jar",
+   "laughs": "Actual|laughs"
+  },
+  "notes": {
+   "board": "Someone check on Priya.",
+   "swears": "Your nans would be devastated.",
+   "laughs": "Ben laughed three times. In a year."
+  },
+  "board": [
+   {
+    "name": "Tom",
+    "n": 5214
+   },
+   {
+    "name": "Jess",
+    "n": 4102
+   },
+   {
+    "name": "Sam",
+    "n": 3987
+   },
+   {
+    "name": "Maya",
+    "n": 2946
+   },
+   {
+    "name": "Ben",
+    "n": 2108
+   },
+   {
+    "name": "Priya",
+    "n": 49
+   }
+  ],
+  "swears": {
+   "total": 2317,
+   "words": [
+    [
+     "fuck",
+     1042
+    ],
+    [
+     "shit",
+     431
+    ],
+    [
+     "twat",
+     207
+    ],
+    [
+     "bollocks",
+     164
+    ]
+   ],
+   "most": {
+    "name": "Sam",
+    "n": 803
+   },
+   "least": {
+    "name": "Priya",
+    "n": 2
+   }
+  },
+  "laughs": {
+   "total": 1968,
+   "joy": 1411,
+   "rofl": 557,
+   "most": {
+    "name": "Jess",
+    "n": 744
+   },
+   "least": {
+    "name": "Ben",
+    "n": 3
+   }
+  },
+  "picks": [
+   {
+    "title": "“Quick|pint”",
+    "value": "312",
+    "unit": "mentions",
+    "who": "Tom said 141",
+    "note": "Not one of them was quick."
+   },
+   {
+    "title": "Peak|nonsense",
+    "value": "11pm",
+    "unit": "2,207 messages in that hour",
+    "who": "",
+    "note": "Every last one could have waited."
+   },
+   {
+    "title": "Longest|message",
+    "value": "154",
+    "unit": "words",
+    "who": "Maya",
+    "note": "Ben replied “mad”."
+   },
+   {
+    "title": "Get a|room",
+    "value": "1,386",
+    "unit": "back-and-forths",
+    "who": "Tom + Jess",
+    "note": "The rest of you are extras."
+   }
+  ]
+ }
 }
